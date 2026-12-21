@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10101c">
+<title>ئیستغفار</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:linear-gradient(145deg,#17152b,#080812);
+color:white;font-family:Arial,sans-serif;
+min-height:100vh;text-align:center;
+display:flex;justify-content:center;align-items:center;
+}
+.app{width:100%;max-width:430px;padding:25px}
+h1{color:#f4c76b;font-size:29px}
+.subtitle{color:#aaa}
+.zikr{font-size:27px;margin:35px 0;color:#fff}
+.heart{
+width:180px;height:160px;border:0;
+background:linear-gradient(145deg,#ff7190,#d60042);
+clip-path:path("M 90 150 C 20 90 -20 45 25 15 C 50 -5 80 10 90 35 C 110 -5 155 0 165 35 C 185 80 130 125 90 150 Z");
+font-size:42px;color:white;cursor:pointer;
+filter:drop-shadow(0 0 20px #ff286b);
+transition:.15s
+}
+.heart:active{transform:scale(.88)}
+.count{font-size:55px;color:#ffd477;margin:25px}
+.total{color:#bbb;font-size:17px}
+button,select{
+padding:13px 22px;border-radius:12px;
+border:1px solid #66533a;background:#252238;
+color:white;font-size:16px;margin:7px;
+}
+.reset{background:#8b1837}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>سەردانی دڵ بە ئیستغفار</h1>
+<p class="subtitle">بە ئارامی یادی خوا بکە</p>
+
+<div class="zikr">أَسْتَغْفِرُ اللّٰهَ</div>
+
+<button class="heart" onclick="tap()">❤</button>
+
+<div class="count" id="count">0</div>
+<p class="total">کۆی گشتی: <span id="total">0</span></p>
+
+<select id="goal">
+<option value="33">٣٣ جار</option>
+<option value="100" selected>١٠٠ جار</option>
+<option value="500">٥٠٠ جار</option>
+<option value="1000">١٠٠٠ جار</option>
+</select>
+
+<br>
+<button class="reset" onclick="resetCount()">سفرکردنەوە</button>
+<button onclick="soundToggle()">دەنگ: <span id="sound">ناچالاک</span></button>
+<p id="message">کلیک لەسەر
