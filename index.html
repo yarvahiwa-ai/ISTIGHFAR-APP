@@ -210,14 +210,32 @@ b.classList.toggle("active",Number(b.textContent.replace(/[٠-٩]/g,x=>"٠١٢٣
 });
 }
 
+function playSound(freq=600,duration=0.08){
+try{
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let osc=ctx.createOscillator();
+let gain=ctx.createGain();
+osc.frequency.value=freq;
+gain.gain.value=0.08;
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start();
+osc.stop(ctx.currentTime+duration);
+}catch(e){}
+}
+
 function tap(){
 let d=entry(current);
 d.count++;
 save();
 update();
-if(d.count===d.goal && navigator.vibrate)navigator.vibrate(150);
+playSound();
+if(d.count===d.goal){
+playSound(800,0.2);
+setTimeout(()=>playSound(1000,0.25),220);
+if(navigator.vibrate)navigator.vibrate(200);
 }
-
+}
 function setGoal(n){
 entry(current).goal=n;
 save();
