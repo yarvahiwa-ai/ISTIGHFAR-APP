@@ -3,59 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10101c">
-<title>ئیستغفار</title>
+<meta name="theme-color" content="#17132e">
+<title>ئەستەغفیرولڵە</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;background:linear-gradient(145deg,#17152b,#080812);
-color:white;font-family:Arial,sans-serif;
-min-height:100vh;text-align:center;
-display:flex;justify-content:center;align-items:center;
+ margin:0;min-height:100vh;
+ background:linear-gradient(145deg,#17132e,#302052);
+ color:white;font-family:Arial,sans-serif;
+ display:flex;justify-content:center;align-items:center;
+ text-align:center;padding:20px
 }
-.app{width:100%;max-width:430px;padding:25px}
-h1{color:#f4c76b;font-size:29px}
-.subtitle{color:#aaa}
-.zikr{font-size:27px;margin:35px 0;color:#fff}
+.app{width:100%;max-width:420px}
+h1{font-size:28px;color:#ffd6eb}
+.dhikr{font-size:30px;margin:35px 0;color:#fff}
+.count{font-size:75px;font-weight:bold;margin:15px}
 .heart{
-width:180px;height:160px;border:0;
-background:linear-gradient(145deg,#ff7190,#d60042);
-clip-path:path("M 90 150 C 20 90 -20 45 25 15 C 50 -5 80 10 90 35 C 110 -5 155 0 165 35 C 185 80 130 125 90 150 Z");
-font-size:42px;color:white;cursor:pointer;
-filter:drop-shadow(0 0 20px #ff286b);
-transition:.15s
+ width:190px;height:170px;border:0;
+ background:#ed4b91;color:white;
+ font-size:85px;cursor:pointer;
+ border-radius:35px;
+ box-shadow:0 10px 35px #0006;
+ transition:.12s
 }
-.heart:active{transform:scale(.88)}
-.count{font-size:55px;color:#ffd477;margin:25px}
-.total{color:#bbb;font-size:17px}
-button,select{
-padding:13px 22px;border-radius:12px;
-border:1px solid #66533a;background:#252238;
-color:white;font-size:16px;margin:7px;
+.heart:active{transform:scale(.90)}
+.total{font-size:19px;margin:25px}
+button{font-size:17px;cursor:pointer}
+.goals button,.reset{
+ border:0;border-radius:12px;padding:12px;
+ margin:5px;background:#554078;color:white
 }
-.reset{background:#8b1837}
+.active{background:#ed4b91!important}
+.reset{background:#b52e54;margin-top:20px}
+#message{color:#ffd6eb;margin:15px}
 </style>
 </head>
+
 <body>
 <div class="app">
-<h1>سەردانی دڵ بە ئیستغفار</h1>
-<p class="subtitle">بە ئارامی یادی خوا بکە</p>
+<h1>🤍 ئەستەغفیرولڵە</h1>
 
-<div class="zikr">أَسْتَغْفِرُ اللّٰهَ</div>
-
-<button class="heart" onclick="tap()">❤</button>
+<div class="dhikr">أَسْتَغْفِرُ اللّٰهَ</div>
 
 <div class="count" id="count">0</div>
-<p class="total">کۆی گشتی: <span id="total">0</span></p>
 
-<select id="goal">
-<option value="33">٣٣ جار</option>
-<option value="100" selected>١٠٠ جار</option>
-<option value="500">٥٠٠ جار</option>
-<option value="1000">١٠٠٠ جار</option>
-</select>
+<button class="heart" id="tap">♥</button>
 
-<br>
-<button class="reset" onclick="resetCount()">سفرکردنەوە</button>
-<button onclick="soundToggle()">دەنگ: <span id="sound">ناچالاک</span></button>
-<p id="message">کلیک لەسەر
+<div class="total">
+کۆی گشتی: <span id="total">0</span>
+</div>
+
+<p>ئامانجەکەت هەڵبژێرە</p>
+
+<div class="goals">
+<button onclick="setGoal(33)">33</button>
+<button onclick="setGoal(100)">100</button>
+<button onclick="setGoal(500)">500</button>
+<button onclick="setGoal(1000)">1000</button>
+</div>
+
+<p id="message">کلیک لەسەر دڵەکە بکە بۆ ژماردن ❤️</p>
+
+<button class="reset" onclick="resetCount()">سڕینەوەی ژماردن</button>
+</div>
+
+<script>
+let count = Number(localStorage.getItem("ist_count")) || 0;
+let total = Number(localStorage.getItem("ist_total")) || 0;
+let goal = 33;
+
+const countEl = document.getElementById("count");
+const totalEl = document.getElementById("total");
+const message = document.getElementById("message");
+
+function update(){
+ countEl.textContent = count;
+ totalEl.textContent = total;
+ localStorage.setItem("ist_count",count);
+ localStorage.setItem("ist_total",total);
+}
+
+document.getElementById("tap").addEventListener("click",function(){
+ count++;
+ total++;
+ update();
+ if(count >= goal){
+  message.textContent = "ماشاءالله! ئامانجەکەت تەواو بوو ❤️";
+  if(navigator.vibrate) navigator.vibrate(150);
+ }else{
+  message.textContent = "خوا لێت قبوڵ بکات ❤️";
+ }
+});
+
+function setGoal(n){
+ goal=n;
+ count=0;
+ update();
+ message.textContent="ئامانجی نوێ: "+goal;
+}
+
+function resetCount(){
+ if(confirm("دڵنیایت لە سڕینەوەی ژماردن؟")){
+  count=0;
+  update();
+  message.textContent="ژماردن نوێ کرایەوە";
+ }
+}
+
+update();
+</script>
+</body>
+</html>
