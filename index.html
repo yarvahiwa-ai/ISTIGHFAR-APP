@@ -1,117 +1,44 @@
 <!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17132e">
-<title>ئەستەغفیرولڵە</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسبحتي</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- background:linear-gradient(145deg,#17132e,#302052);
- color:white;font-family:Arial,sans-serif;
- display:flex;justify-content:center;align-items:center;
- text-align:center;padding:20px
-}
-.app{width:100%;max-width:420px}
-h1{font-size:28px;color:#ffd6eb}
-.dhikr{font-size:30px;margin:35px 0;color:#fff}
-.count{font-size:75px;font-weight:bold;margin:15px}
-.heart{
- width:190px;height:170px;border:0;
- background:#ed4b91;color:white;
- font-size:85px;cursor:pointer;
- border-radius:35px;
- box-shadow:0 10px 35px #0006;
- transition:.12s
-}
-.heart:active{transform:scale(.90)}
-.total{font-size:19px;margin:25px}
-button{font-size:17px;cursor:pointer}
-.goals button,.reset{
- border:0;border-radius:12px;padding:12px;
- margin:5px;background:#554078;color:white
-}
-.active{background:#ed4b91!important}
-.reset{background:#b52e54;margin-top:20px}
-#message{color:#ffd6eb;margin:15px}
+body{margin:0;background:linear-gradient(145deg,#17152d,#30234c);color:white;font-family:Arial;text-align:center;min-height:100vh;padding:20px}
+h1{color:#f8c8e2}
+.card{max-width:450px;margin:20px auto;background:#ffffff12;padding:22px;border-radius:25px;box-shadow:0 8px 30px #0004}
+button{border:0;border-radius:14px;padding:13px;margin:5px;background:#604779;color:white;font-size:17px;cursor:pointer}
+button:active{transform:scale(.96)}
+.item{display:block;width:100%;background:#49365f;padding:18px}
+.count{font-size:65px;margin:20px}
+.heart{font-size:105px;background:none;padding:10px;color:#ff6ba8}
+.heart span{display:inline-block;transition:.25s}
+.goals button{background:#805b99}
+.back{background:#777}
+.hidden{display:none}
+#progress{height:13px;background:#ffffff30;border-radius:20px;overflow:hidden}
+#fill{height:100%;width:0;background:#ff6ba8;transition:.3s}
 </style>
 </head>
-
 <body>
-<div class="app">
-<h1>🤍 ئەستەغفیرولڵە</h1>
 
-<div class="dhikr">أَسْتَغْفِرُ اللّٰهَ</div>
+<h1>🤍 مِسْبَحَتِي 🤍</h1>
 
-<div class="count" id="count">0</div>
-
-<button class="heart" id="tap">♥</button>
-
-<div class="total">
-کۆی گشتی: <span id="total">0</span>
+<div id="home" class="card">
+<h2>اختر الذكر</h2>
+<div id="list"></div>
 </div>
 
-<p>ئامانجەکەت هەڵبژێرە</p>
-
+<div id="counter" class="card hidden">
+<button class="back" onclick="goHome()">رجوع</button>
+<h2 id="zikr"></h2>
+<div class="count" id="number">0</div>
+<div id="progress"><div id="fill"></div></div>
+<button class="heart" onclick="tap()"><span id="heart">♡</span></button>
+<p>الهدف: <span id="goalText">33</span></p>
 <div class="goals">
 <button onclick="setGoal(33)">33</button>
 <button onclick="setGoal(100)">100</button>
-<button onclick="setGoal(500)">500</button>
-<button onclick="setGoal(1000)">1000</button>
-</div>
-
-<p id="message">کلیک لەسەر دڵەکە بکە بۆ ژماردن ❤️</p>
-
-<button class="reset" onclick="resetCount()">سڕینەوەی ژماردن</button>
-</div>
-
-<script>
-let count = Number(localStorage.getItem("ist_count")) || 0;
-let total = Number(localStorage.getItem("ist_total")) || 0;
-let goal = 33;
-
-const countEl = document.getElementById("count");
-const totalEl = document.getElementById("total");
-const message = document.getElementById("message");
-
-function update(){
- countEl.textContent = count;
- totalEl.textContent = total;
- localStorage.setItem("ist_count",count);
- localStorage.setItem("ist_total",total);
-}
-
-document.getElementById("tap").addEventListener("click",function(){
- count++;
- total++;
- update();
- if(count >= goal){
-  message.textContent = "ماشاءالله! ئامانجەکەت تەواو بوو ❤️";
-  if(navigator.vibrate) navigator.vibrate(150);
- }else{
-  message.textContent = "خوا لێت قبوڵ بکات ❤️";
- }
-});
-
-function setGoal(n){
- goal=n;
- count=0;
- update();
- message.textContent="ئامانجی نوێ: "+goal;
-}
-
-function resetCount(){
- if(confirm("دڵنیایت لە سڕینەوەی ژماردن؟")){
-  count=0;
-  update();
-  message.textContent="ژماردن نوێ کرایەوە";
- }
-}
-
-update();
-</script>
-</body>
-</html>
+<button
