@@ -1,118 +1,98 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ckb" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17152d">
-<title>الاستغفار والذكر</title>
+<title>زیکر و ئیستغفار</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(160deg,#17152d,#29204b,#111827);
- color:white;
- min-height:100vh;
+margin:0;font-family:Arial,sans-serif;
+background:linear-gradient(150deg,#17152d,#30234d,#111827);
+color:white;min-height:100vh
 }
 header{text-align:center;padding:25px 10px}
-header h1{font-size:27px;color:#f5d58b}
-header p{color:#c9bddf}
-.tabs{
- display:flex;gap:8px;overflow-x:auto;padding:10px;
- justify-content:center;
-}
+header h1{color:#f5d58b;font-size:27px}
+header p{color:#d5c9e8}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:10px}
+button{cursor:pointer;font-family:inherit}
 .tabs button,.goal button{
- border:1px solid #a58bcb;
- background:#34294e;color:white;
- border-radius:20px;padding:12px 16px;
- white-space:nowrap;
+border:1px solid #a58bcb;background:#34294e;
+color:white;border-radius:20px;padding:12px;
+white-space:nowrap
 }
 .tabs button.active,.goal button.active{
- background:#e7bd72;color:#241a35;
+background:#e7bd72;color:#241a35
 }
 #list{padding:12px;max-width:600px;margin:auto}
 .item{
- background:#ffffff12;border:1px solid #ffffff25;
- border-radius:15px;padding:18px;margin-bottom:12px;
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
+background:#ffffff12;border:1px solid #ffffff25;
+border-radius:15px;padding:16px;margin-bottom:12px;
+display:flex;justify-content:space-between;
+align-items:center;gap:10px
 }
-.item strong{font-size:20px;line-height:1.8}
+.item strong{font-size:19px;line-height:1.8}
 .item small{color:#d6c6ed}
 .item button{
- background:#e7bd72;border:0;border-radius:12px;
- padding:10px 15px;color:#241a35;font-weight:bold;
+background:#e7bd72;border:0;border-radius:12px;
+padding:11px 17px;color:#241a35;font-weight:bold
 }
-#counter{
- display:none;text-align:center;max-width:600px;
- margin:auto;padding:20px;
-}
-#back{
- background:#ffffff20;color:white;border:0;
- border-radius:12px;padding:12px 20px;
-}
+#counter{display:none;text-align:center;max-width:600px;margin:auto;padding:20px}
+#back{background:#ffffff20;color:white;border:0;border-radius:12px;padding:12px 20px}
 #dhikr{font-size:27px;line-height:2;margin:35px 0}
 .number{font-size:55px;color:#f5d58b}
 .heart{
- position:relative;width:180px;height:165px;
- border:0;background:none;margin:10px auto;
- display:block;cursor:pointer;
+position:relative;width:180px;height:165px;
+border:0;background:none;margin:10px auto;display:block
 }
-.heart span{
- position:absolute;inset:0;
- font-size:145px;line-height:165px;
-}
+.heart span{position:absolute;inset:0;font-size:145px;line-height:165px}
 .outline{color:#d9c8ed}
 .fill{
- color:#ff5b83;
- clip-path:inset(100% 0 0 0);
- transition:clip-path .2s;
+color:#ff5b83;
+clip-path:inset(100% 0 0 0);
+transition:clip-path .2s
 }
-.progress{
- height:10px;background:#ffffff25;
- border-radius:20px;overflow:hidden;margin:20px 0;
-}
+.progress{height:10px;background:#ffffff25;border-radius:20px;overflow:hidden;margin:20px 0}
 .bar{height:100%;width:0;background:#e7bd72}
 .goal{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-#reset{
- margin-top:20px;background:#a13b58;color:white;
- border:0;padding:12px 25px;border-radius:12px;
-}
+#reset{margin-top:20px;background:#a13b58;color:white;border:0;padding:12px 25px;border-radius:12px}
 </style>
 </head>
 <body>
 
 <header>
-<h1>♡ الذكر والاستغفار ♡</h1>
-<p>اجعل لسانك رطباً بذكر الله</p>
+<h1>♡ زیکر و ئیستغفار ♡</h1>
+<p>زمانەکەت بە یادی خوا جوان بکە</p>
 </header>
 
 <div id="home">
 <div class="tabs">
-<button class="active" onclick="showCategory('general',this)">الأذكار</button>
-<button onclick="showCategory('morning',this)">أذكار الصباح</button>
-<button onclick="showCategory('evening',this)">أذكار المساء</button>
+<button class="active" onclick="showCategory('general',this)">زیکری گشتی</button>
+<button onclick="showCategory('morning',this)">زیکری بەیانی</button>
+<button onclick="showCategory('evening',this)">زیکری ئێوارە</button>
 </div>
 <div id="list"></div>
 </div>
 
 <div id="counter">
-<button id="back" onclick="goBack()">→ العودة للقائمة</button>
+<button id="back" onclick="goBack()">گەڕانەوە بۆ لیست</button>
 <div id="dhikr"></div>
 <div class="number" id="number">0</div>
 <div class="heart" onclick="tap()">
 <span class="outline">♡</span>
 <span class="fill" id="fill">♥</span>
 </div>
+<p>بۆ ژماردن کرتە لە دڵەکە بکە ❤️</p>
 <div class="progress"><div class="bar" id="bar"></div></div>
 <p id="goalText"></p>
 <div class="goal">
-<button onclick="setGoal(33)">33</button>
-<button onclick="setGoal(100)">100</button>
-<button onclick="setGoal(500)">500</button>
-<button onclick="setGoal(1000)">1000</button>
+<button onclick="setGoal(33)">٣٣</button>
+<button onclick="setGoal(100)">١٠٠</button>
+<button onclick="setGoal(500)">٥٠٠</button>
+<button onclick="setGoal(1000)">١٠٠٠</button>
 </div>
-<button id="reset" onclick="resetCount()">إعادة التصفير</button>
+<button id="reset" onclick="resetCount()">سفرکردنەوە</button>
 </div>
 
 <script>
@@ -154,12 +134,12 @@ evening:[
 };
 
 let data={};
-let category="general";
-let current=null;
-
 try{
 data=JSON.parse(localStorage.getItem("tasbeeh_new")||"{}");
 }catch(e){data={};}
+
+let category="general";
+let current=null;
 
 function save(){
 localStorage.setItem("tasbeeh_new",JSON.stringify(data));
@@ -170,18 +150,16 @@ if(!data[id])data[id]={count:0,goal:33};
 return data[id];
 }
 
-// محاولة الاحتفاظ بعدد الاستغفار القديم
 if(!data["general_0"]){
 try{
 let old=JSON.parse(localStorage.getItem("tasbeeh_data")||"{}");
-let oldEntry=Object.entries(old).find(([k])=>
-k.toLowerCase().includes("استغفار")||
-k.toLowerCase().includes("استغفر")
-);
-if(!oldEntry)oldEntry=Object.entries(old)[0];
-if(oldEntry){
-let v=oldEntry[1];
-data["general_0"]={count:Number(v.count)||0,goal:Number(v.goal)||33};
+let found=Object.entries(old).find(([k])=>
+k.includes("استغفار")||k.includes("استغفر"));
+if(found){
+data["general_0"]={
+count:Number(found[1].count)||0,
+goal:Number(found[1].goal)||33
+};
 }
 }catch(e){}
 }
@@ -193,17 +171,15 @@ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"
 if(btn)btn.classList.add("active");
 document.getElementById("home").style.display="block";
 document.getElementById("counter").style.display="none";
+
 let html="";
 groups[cat].forEach((name,i)=>{
 let id=cat+"_"+i;
 let d=entry(id);
-html+=`
-<div class="item">
-<div>
-<strong>${name}</strong><br>
-<small>العدد: ${d.count} / ${d.goal}</small>
-</div>
-<button onclick="openCounter('${id}')">ابدأ</button>
+html+=`<div class="item">
+<div><strong>${name}</strong><br>
+<small>ژمارە: ${d.count} / ${d.goal}</small></div>
+<button onclick="openCounter('${id}')">دەستپێبکە</button>
 </div>`;
 });
 document.getElementById("list").innerHTML=html;
@@ -213,7 +189,9 @@ function openCounter(id){
 current=id;
 document.getElementById("home").style.display="none";
 document.getElementById("counter").style.display="block";
-document.getElementById("dhikr").textContent=groups[id.split("_")[0]][Number(id.split("_")[1])];
+let parts=id.split("_");
+document.getElementById("dhikr").textContent=
+groups[parts[0]][Number(parts[1])];
 update();
 }
 
@@ -221,11 +199,12 @@ function update(){
 let d=entry(current);
 let percent=Math.min(100,d.count/d.goal*100);
 document.getElementById("number").textContent=d.count;
-document.getElementById("fill").style.clipPath=`inset(${100-percent}% 0 0 0)`;
+document.getElementById("fill").style.clipPath=
+`inset(${100-percent}% 0 0 0)`;
 document.getElementById("bar").style.width=percent+"%";
-document.getElementById("goalText").textContent="الهدف: "+d.goal;
+document.getElementById("goalText").textContent="ئامانج: "+d.goal;
 document.querySelectorAll(".goal button").forEach(b=>{
-b.classList.toggle("active",Number(b.textContent)===d.goal);
+b.classList.toggle("active",Number(b.textContent.replace(/[٠-٩]/g,x=>"٠١٢٣٤٥٦٧٨٩".indexOf(x)))===d.goal);
 });
 }
 
@@ -234,9 +213,7 @@ let d=entry(current);
 d.count++;
 save();
 update();
-if(d.count===d.goal){
-if(navigator.vibrate)navigator.vibrate(150);
-}
+if(d.count===d.goal && navigator.vibrate)navigator.vibrate(150);
 }
 
 function setGoal(n){
@@ -246,7 +223,7 @@ update();
 }
 
 function resetCount(){
-if(confirm("هل تريد تصفير هذا الذكر؟")){
+if(confirm("دڵنیایت لە سفرکردنەوەی ئەم زیکرە؟")){
 entry(current).count=0;
 save();
 update();
