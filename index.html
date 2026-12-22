@@ -79,7 +79,13 @@ transition:clip-path .2s
 
 <div id="counter">
 <button id="back" onclick="goBack()">گەڕانەوە بۆ لیست</button>
+
 <div id="dhikr"></div>
+
+<button onclick="speakDhikr()" style="font-size:22px;padding:10px 20px;margin:15px;">
+🔊 گوێگرتن لە زیکر
+</button>
+
 <div class="number" id="number">0</div>
 <div class="heart" onclick="tap()">
 <span class="outline">♡</span>
@@ -244,6 +250,21 @@ let parts=id.split("_");
 document.getElementById("dhikr").textContent=
 groups[parts[0]][Number(parts[1])];
 update();
+}
+  
+  function speakDhikr(){
+let text=document.getElementById("dhikr").textContent;
+
+if(!text)return;
+
+speechSynthesis.cancel();
+
+let speech=new SpeechSynthesisUtterance(text);
+speech.lang="ar-SA";
+speech.rate=0.85;
+speech.pitch=1;
+
+speechSynthesis.speak(speech);
 }
 
 function update(){
