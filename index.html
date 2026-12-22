@@ -1,116 +1,136 @@
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl">
-<head><link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="file_00000000967c8210bdbfcad5773919b5.png">
-<link rel="apple-touch-icon" href="file_00000000967c8210bdbfcad5773919b5.png">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17152d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="file_00000000967c8210bdbfcad5773919b5.png">
+<link rel="apple-touch-icon" href="file_00000000967c8210bdbfcad5773919b5.png">
 <title>زیکر و ئیستغفار</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;font-family:Arial,sans-serif;
-background:linear-gradient(150deg,#17152d,#30234d,#111827);
-color:white;min-height:100vh
-}
-header{text-align:center;padding:25px 10px}
-header h1{color:#f5d58b;font-size:27px}
-header p{color:#d5c9e8}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:10px}
-button{cursor:pointer;font-family:inherit}
-.tabs button,.goal button{
-border:1px solid #a58bcb;background:#34294e;
-color:white;border-radius:20px;padding:12px;
-white-space:nowrap
-}
-.tabs button.active,.goal button.active{
-background:#e7bd72;color:#241a35
-}
-#list{padding:12px;max-width:600px;margin:auto}
-.item{
-background:#ffffff12;border:1px solid #ffffff25;
-border-radius:15px;padding:16px;margin-bottom:12px;
-display:flex;justify-content:space-between;
-align-items:center;gap:10px
-}
-.item strong{font-size:19px;line-height:1.8}
-.item small{color:#d6c6ed}
-.item button{
-background:#e7bd72;border:0;border-radius:12px;
-padding:11px 17px;color:#241a35;font-weight:bold
-}
+:root{--bg1:#17152d;--bg2:#30234d;--card:#ffffff12;--border:#ffffff25;--text:#fff;--muted:#d6c6ed;--gold:#e7bd72;--goldtext:#241a35}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(150deg,var(--bg1),var(--bg2),#111827);color:var(--text);min-height:100vh;transition:.2s}
+body.light{--bg1:#f4efff;--bg2:#e8ddfa;--card:#ffffffd9;--border:#c9b9df;--text:#261b38;--muted:#655777;--gold:#d9a84f;--goldtext:#241a35;background:linear-gradient(150deg,var(--bg1),var(--bg2),#fff)}
+header{text-align:center;padding:20px 10px 10px}
+header h1{color:var(--gold);font-size:27px;margin:8px}
+header p{color:var(--muted);margin:5px}
+.tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:10px}
+.tools button,.tabs button,.goal button{border:1px solid #a58bcb;background:#34294e;color:white;border-radius:18px;padding:10px 13px;font-family:inherit}
+body.light .tools button,body.light .tabs button,body.light .goal button{background:#e7def3;color:#332449;border-color:#b9a5d4}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:10px;justify-content:center}
+.tabs button{white-space:nowrap}
+.tabs button.active,.goal button.active{background:var(--gold);color:var(--goldtext)}
+#search{display:block;width:calc(100% - 28px);max-width:580px;margin:8px auto;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:16px}
+#list{padding:12px;max-width:650px;margin:auto}
+.item,.panel{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:15px;margin-bottom:12px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item strong{font-size:18px;line-height:1.9}
+.item small{color:var(--muted);line-height:1.8}
+.item-actions{display:flex;gap:6px;align-items:center}
+.item button,.action{background:var(--gold);border:0;border-radius:11px;padding:10px 12px;color:var(--goldtext);font-weight:bold;font-family:inherit}
+.item .star{background:transparent;border:1px solid var(--gold);font-size:20px;padding:5px 9px}
 #counter{display:none;text-align:center;max-width:600px;margin:auto;padding:20px}
-#back{background:#ffffff20;color:white;border:0;border-radius:12px;padding:12px 20px}
-#dhikr{font-size:27px;line-height:2;margin:35px 0}
-.number{font-size:55px;color:#f5d58b}
-.heart{
-position:relative;width:180px;height:165px;
-border:0;background:none;margin:10px auto;display:block
-}
+#back{background:#ffffff20;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 20px}
+#dhikr{font-size:26px;line-height:2;margin:28px 0;overflow-wrap:anywhere}
+.number{font-size:55px;color:var(--gold)}
+.heart{position:relative;width:180px;height:165px;border:0;background:none;margin:10px auto;display:block}
 .heart span{position:absolute;inset:0;font-size:145px;line-height:165px}
-.outline{color:#d9c8ed}
-.fill{
-color:#ff5b83;
-clip-path:inset(100% 0 0 0);
-transition:clip-path .2s
-}
+.outline{color:#d9c8ed}.fill{color:#ff5b83;clip-path:inset(100% 0 0 0);transition:clip-path .2s}
 .progress{height:10px;background:#ffffff25;border-radius:20px;overflow:hidden;margin:20px 0}
-.bar{height:100%;width:0;background:#e7bd72}
+.bar{height:100%;width:0;background:var(--gold)}
 .goal{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #reset{margin-top:20px;background:#a13b58;color:white;border:0;padding:12px 25px;border-radius:12px}
+.panel{max-width:620px;margin:12px auto;padding:16px}
+.panel h3{color:var(--gold);margin-top:0}
+.panel input,.panel select{width:100%;padding:11px;margin:6px 0 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:15px}
+.panel button{margin:4px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.statbox{background:var(--card);border:1px solid var(--border);padding:15px;border-radius:12px;text-align:center}
+.statbox b{display:block;color:var(--gold);font-size:25px;margin-top:6px}
+.muted{color:var(--muted);text-align:center}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-
 <header>
 <h1>♡ زیکر و ئیستغفار ♡</h1>
 <p>زمانەکەت بە یادی خوا جوان بکە</p>
 </header>
+
+<div class="tools">
+<button onclick="showPanel('favoritesPanel')">⭐ دڵخوازەکان</button>
+<button onclick="showPanel('statsPanel')">📊 ئامار</button>
+<button onclick="showPanel('customPanel')">➕ زیکری نوێ</button>
+<button onclick="showPanel('reminderPanel')">🔔 بیرخەرەوە</button>
+<button onclick="toggleTheme()" id="themeBtn">🌙 ڕووناک</button>
+<button onclick="toggleSound()" id="soundBtn">🔊 دەنگ چالاکە</button>
+</div>
 
 <div id="home">
 <div class="tabs">
 <button class="active" onclick="showCategory('general',this)">زیکری گشتی</button>
 <button onclick="showCategory('morning',this)">زیکری بەیانی</button>
 <button onclick="showCategory('evening',this)">زیکری ئێوارە</button>
+<button onclick="showCategory('custom',this)">زیکری من</button>
 </div>
+<input id="search" type="search" placeholder="🔍 گەڕان بەدوای زیکر..." oninput="renderList()">
 <div id="list"></div>
 </div>
 
 <div id="counter">
 <button id="back" onclick="goBack()">گەڕانەوە بۆ لیست</button>
-
 <div id="dhikr"></div>
 <div class="number" id="number">0</div>
-<div class="heart" onclick="tap()">
-<span class="outline">♡</span>
-<span class="fill" id="fill">♥</span>
-</div>
+<div class="heart" onclick="tap()"><span class="outline">♡</span><span class="fill" id="fill">♥</span></div>
 <p>بۆ ژماردن کرتە لە دڵەکە بکە ❤️</p>
 <div class="progress"><div class="bar" id="bar"></div></div>
 <p id="goalText"></p>
 <div class="goal">
-<button onclick="setGoal(33)">٣٣</button>
-<button onclick="setGoal(100)">١٠٠</button>
-<button onclick="setGoal(500)">٥٠٠</button>
-<button onclick="setGoal(1000)">١٠٠٠</button>
+<button onclick="setGoal(33)">٣٣</button><button onclick="setGoal(100)">١٠٠</button>
+<button onclick="setGoal(500)">٥٠٠</button><button onclick="setGoal(1000)">١٠٠٠</button>
 </div>
 <button id="reset" onclick="resetCount()">سفرکردنەوە</button>
 </div>
 
+<section id="favoritesPanel" class="panel hidden">
+<h3>⭐ زیکرە دڵخوازەکان</h3><div id="favoritesList"></div>
+</section>
+<section id="statsPanel" class="panel hidden">
+<h3>📊 ئاماری زیکرەکان</h3>
+<div class="statgrid">
+<div class="statbox">کۆی ئەمڕۆ<b id="todayTotal">٠</b></div>
+<div class="statbox">کۆی گشتی<b id="allTotal">٠</b></div>
+<div class="statbox">ڕۆژانی چالاک<b id="activeDays">٠</b></div>
+<div class="statbox">زیکری دڵخواز<b id="favTotal">٠</b></div>
+</div>
+<h3 style="margin-top:18px">مێژووی ڕۆژانە</h3><div id="historyList"></div>
+</section>
+<section id="customPanel" class="panel hidden">
+<h3>➕ زیادکردنی زیکری نوێ</h3>
+<input id="customText" placeholder="دەقی زیکر بنووسە">
+<input id="customGoal" type="number" min="1" value="33" placeholder="ژمارەی دووبارەکردنەوە">
+<button class="action" onclick="addCustom()">زیادکردنی زیکر</button>
+<p class="muted">زیکرە زیادکراوەکان لە بەشی «زیکری من» دەردەکەون.</p>
+</section>
+<section id="reminderPanel" class="panel hidden">
+<h3>🔔 بیرخەرەوەی بەیانی و ئێوارە</h3>
+<p class="muted">بیرخەرەوەکان کاتێک ئەپەکە کراوە کار دەکەن.</p>
+<label>کاتی بیرخەرەوەی بەیانی</label><input id="morningTime" type="time" value="07:00">
+<label>کاتی بیرخەرەوەی ئێوارە</label><input id="eveningTime" type="time" value="18:00">
+<button class="action" onclick="saveReminders()">پاشەکەوتکردنی کاتەکان</button>
+<button class="action" onclick="enableNotifications()">ڕێگەدان بە ئاگادارکردنەوە</button>
+<p id="reminderStatus" class="muted"></p>
+</section>
+
 <script>
 const groups={
 general:[
-"أَسْتَغْفِرُ اللّٰهَ",
-"سُبْحَانَ اللّٰهِ",
-"الْحَمْدُ لِلّٰهِ",
-"اللّٰهُ أَكْبَرُ",
-"لَا إِلٰهَ إِلَّا اللّٰهُ",
-"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",
-"سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ",
-"سُبْحَانَ اللّٰهِ الْعَظِيمِ",
-"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",
-"أَسْتَغْفِرُ اللّٰهَ وَأَتُوبُ إِلَيْهِ",
+"أَسْتَغْفِرُ اللّٰهَ","سُبْحَانَ اللّٰهِ","الْحَمْدُ لِلّٰهِ","اللّٰهُ أَكْبَرُ",
+"لَا إِلٰهَ إِلَّا اللّٰهُ","لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",
+"سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ","سُبْحَانَ اللّٰهِ الْعَظِيمِ",
+"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ","أَسْتَغْفِرُ اللّٰهَ وَأَتُوبُ إِلَيْهِ",
 "لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
 "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ"
 ],
@@ -138,12 +158,10 @@ morning:[
 "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
 ],
 evening:[
-"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلّٰهِ",
-"اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا",
+"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلّٰهِ","اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا",
 "رَضِيتُ بِاللّٰهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا",
 "حَسْبِيَ اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ",
-"سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ",
-"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ",
+"سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ",
 "أَعُوذُ بِكَلِمَاتِ اللّٰهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
 "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
 "آيَةُ الْكُرْسِيِّ: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ",
@@ -159,165 +177,136 @@ evening:[
 "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
 "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
 ],
+custom:[]
 };
 
-let data={};
-try{
-data=JSON.parse(localStorage.getItem("tasbeeh_new")||"{}");
-}catch(e){data={};}
+let data={},favorites=[],daily={},settings={sound:true,theme:"dark"},reminders={morning:"07:00",evening:"18:00"};
+function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key)||"null")??fallback}catch(e){return fallback}}
+data=readStore("tasbeeh_new",{});
+favorites=readStore("tasbeeh_favorites",[]);
+daily=readStore("tasbeeh_daily",{});
+settings=readStore("tasbeeh_settings",settings);
+reminders=readStore("tasbeeh_reminders",reminders);
+groups.custom=readStore("tasbeeh_custom",[]);
+let category="general",current=null,lastReminder={};
 
-let category="general";
-let current=null;
-
-function save(){
-localStorage.setItem("tasbeeh_new",JSON.stringify(data));
+function save(){localStorage.setItem("tasbeeh_new",JSON.stringify(data))}
+function digits(n){return String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)])}
+function entry(id){if(!data[id])data[id]={count:0,goal:33};return data[id]}
+function todayKey(){let d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function recordToday(){let k=todayKey();daily[k]=(daily[k]||0)+1;localStorage.setItem("tasbeeh_daily",JSON.stringify(daily))}
+function getName(id){let p=id.split("_"),i=Number(p[1]);return (groups[p[0]]||[])[i]||"زیکری نەناسراو"}
+function renderList(){
+let q=(document.getElementById("search").value||"").trim().toLowerCase();
+let html="";
+(groups[category]||[]).forEach((name,i)=>{
+if(q&&!name.toLowerCase().includes(q))return;
+let id=category+"_"+i,d=entry(id),fav=favorites.includes(id);
+html+=`<div class="item"><div><strong>${escapeHtml(name)}</strong><br><small>ژمارەی ئەنجامدراو: ${digits(d.count)}<br>دووبارەکردنەوە: ${digits(d.goal)} جار</small></div><div class="item-actions"><button class="star" onclick="toggleFavorite('${id}')" aria-label="دڵخواز">${fav?"⭐":"☆"}</button><button onclick="openCounter('${id}')">دەستپێبکە</button></div></div>`;
+});
+document.getElementById("list").innerHTML=html||'<p class="muted">هیچ زیکرێک نەدۆزرایەوە.</p>';
 }
-
-function entry(id){
-let parts=id.split("_");
-let cat=parts[0];
-let index=Number(parts[1]);
-
-if(!data[id])data[id]={count:0,goal:33};
-
-if(cat==="morning"){
-const morningGoals=[
-1,1,3,7,100,1,3,1,1,3,3,3,1,1,4,3,3,1,3,1,100
-];
-data[id].goal=morningGoals[index]||1;
-}
-
-if(cat==="evening"){
-const eveningGoals=[
-1,1,3,7,100,1,3,1,1,3,3,3,1,4,1,1,3,3,1,1,100
-];
-data[id].goal=eveningGoals[index]||1;
-}
-
-return data[id];
-}
-
-if(!data["general_0"]){
-try{
-let old=JSON.parse(localStorage.getItem("tasbeeh_data")||"{}");
-let found=Object.entries(old).find(([k])=>
-k.includes("استغفار")||k.includes("استغفر"));
-if(found){
-data["general_0"]={
-count:Number(found[1].count)||0,
-goal:Number(found[1].goal)||33
-};
-}
-}catch(e){}
-}
-save();
-
-function soraniDigits(num){
-return String(num).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
-}
-
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showCategory(cat,btn){
 category=cat;
 document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
 if(btn)btn.classList.add("active");
 document.getElementById("home").style.display="block";
 document.getElementById("counter").style.display="none";
-
-let html="";
-groups[cat].forEach((name,i)=>{
-let id=cat+"_"+i;
-let d=entry(id);
-html+=`<div class="item">
-<div><strong>${name}</strong><br>
-<small>ژمارەی ئەنجامدراو: ${soraniDigits(d.count)}<br>
-دووبارەکردنەوە: ${soraniDigits(d.goal)} جار</small></div>
-<button onclick="openCounter('${id}')">دەستپێبکە</button>
-</div>`;
-});
-document.getElementById("list").innerHTML=html;
+document.getElementById("search").value="";
+renderList();
 }
-
 function openCounter(id){
-current=id;
-document.getElementById("home").style.display="none";
+current=id;document.getElementById("home").style.display="none";
 document.getElementById("counter").style.display="block";
-let parts=id.split("_");
-document.getElementById("dhikr").textContent=
-groups[parts[0]][Number(parts[1])];
-update();
+document.getElementById("dhikr").textContent=getName(id);update();
 }
 function update(){
-let d=entry(current);
-let percent=Math.min(100,d.count/d.goal*100);
-
-document.getElementById("number").textContent=soraniDigits(d.count);
-
-document.getElementById("fill").style.clipPath=
-`inset(${100-percent}% 0 0 0)`;
-
+let d=entry(current),percent=Math.min(100,d.count/d.goal*100);
+document.getElementById("number").textContent=digits(d.count);
+document.getElementById("fill").style.clipPath=`inset(${100-percent}% 0 0 0)`;
 document.getElementById("bar").style.width=percent+"%";
-
-document.getElementById("goalText").textContent=
-"دووبارەکردنەوە: "+soraniDigits(d.goal)+" جار";
-
-let cat=current.split("_")[0];
-let goalBox=document.querySelector(".goal");
-
-if(goalBox){
-goalBox.style.display=cat==="general"?"block":"none";
+document.getElementById("goalText").textContent="دووبارەکردنەوە: "+digits(d.goal)+" جار";
+document.querySelector(".goal").style.display=current.startsWith("general_")||current.startsWith("custom_")?"flex":"none";
+document.querySelectorAll(".goal button").forEach(b=>b.classList.toggle("active",Number(b.textContent.replace(/[٠-٩]/g,x=>"٠١٢٣٤٥٦٧٨٩".indexOf(x)))===d.goal));
 }
-
-document.querySelectorAll(".goal button").forEach(b=>{
-b.classList.toggle("active",
-Number(b.textContent.replace(/[٠-٩]/g,x=>"٠١٢٣٤٥٦٧٨٩".indexOf(x)))===d.goal);
-});
+function playSound(freq=600,duration=.08){
+if(!settings.sound)return;
+try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;g.gain.value=.07;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration)}catch(e){}
 }
-
-function playSound(freq=600,duration=0.08){
-try{
-let ctx=new (window.AudioContext||window.webkitAudioContext)();
-let osc=ctx.createOscillator();
-let gain=ctx.createGain();
-osc.frequency.value=freq;
-gain.gain.value=0.08;
-osc.connect(gain);
-gain.connect(ctx.destination);
-osc.start();
-osc.stop(ctx.currentTime+duration);
-}catch(e){}
-}
-
 function tap(){
-let d=entry(current);
-d.count++;
-save();
-update();
-playSound();
-if(d.count===d.goal){
-playSound(800,0.2);
-setTimeout(()=>playSound(1000,0.25),220);
-if(navigator.vibrate)navigator.vibrate(200);
+let d=entry(current);d.count++;save();recordToday();update();playSound();
+if(d.count===d.goal){playSound(800,.18);setTimeout(()=>playSound(1000,.2),220);if(navigator.vibrate)navigator.vibrate(200)}
+}
+function setGoal(n){entry(current).goal=n;save();update()}
+function resetCount(){if(confirm("دڵنیایت لە سفرکردنەوەی ئەم زیکرە؟")){entry(current).count=0;save();update()}}
+function goBack(){showCategory(category)}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("tasbeeh_favorites",JSON.stringify(favorites));renderList();renderFavorites()}
+function showPanel(id){
+document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));
+document.getElementById("home").style.display="block";document.getElementById("counter").style.display="none";
+document.getElementById(id).classList.remove("hidden");
+if(id==="favoritesPanel")renderFavorites();if(id==="statsPanel")renderStats();
+}
+function renderFavorites(){
+let el=document.getElementById("favoritesList");
+el.innerHTML=favorites.length?favorites.map(id=>`<div class="item"><strong>${escapeHtml(getName(id))}</strong><div class="item-actions"><button onclick="openCounter('${id}')">دەستپێبکە</button><button class="star" onclick="toggleFavorite('${id}')">⭐</button></div></div>`).join(""):'<p class="muted">هێشتا هیچ زیکرێکت دڵخواز نەکردووە.</p>';
+}
+function renderStats(){
+let total=Object.values(data).reduce((s,x)=>s+(Number(x.count)||0),0);
+document.getElementById("todayTotal").textContent=digits(daily[todayKey()]||0);
+document.getElementById("allTotal").textContent=digits(total);
+document.getElementById("activeDays").textContent=digits(Object.keys(daily).filter(k=>daily[k]>0).length);
+document.getElementById("favTotal").textContent=digits(favorites.length);
+let keys=Object.keys(daily).sort().reverse().slice(0,10);
+document.getElementById("historyList").innerHTML=keys.length?keys.map(k=>`<div class="item"><span>${k}</span><strong>${digits(daily[k])} جار</strong></div>`).join(""):'<p class="muted">هێشتا مێژوویەک نییە.</p>';
+}
+function addCustom(){
+let text=document.getElementById("customText").value.trim(),goal=Math.max(1,Number(document.getElementById("customGoal").value)||33);
+if(!text){alert("تکایە دەقی زیکر بنووسە.");return}
+groups.custom.push(text);localStorage.setItem("tasbeeh_custom",JSON.stringify(groups.custom));
+let id="custom_"+(groups.custom.length-1);data[id]={count:0,goal};save();
+document.getElementById("customText").value="";alert("زیکرەکە زیادکرا.");
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+let btn=[...document.querySelectorAll(".tabs button")].find(b=>b.textContent.includes("زیکری من"));showCategory("custom",btn);
+document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));
+}
+function toggleTheme(){
+settings.theme=settings.theme==="light"?"dark":"light";localStorage.setItem("tasbeeh_settings",JSON.stringify(settings));applySettings();
+}
+function toggleSound(){settings.sound=!settings.sound;localStorage.setItem("tasbeeh_settings",JSON.stringify(settings));applySettings();playSound()}
+function applySettings(){
+document.body.classList.toggle("light",settings.theme==="light");
+document.getElementById("themeBtn").textContent=settings.theme==="light"?"🌙 شێوازی تاریک":"☀️ شێوازی ڕووناک";
+document.getElementById("soundBtn").textContent=settings.sound?"🔊 دەنگ چالاکە":"🔇 دەنگ ناچالاکە";
+}
+function saveReminders(){
+reminders.morning=document.getElementById("morningTime").value||"07:00";
+reminders.evening=document.getElementById("eveningTime").value||"18:00";
+localStorage.setItem("tasbeeh_reminders",JSON.stringify(reminders));
+document.getElementById("reminderStatus").textContent="کاتەکان پاشەکەوت کران. بۆ کارکردن، ئەپەکە کراوە بهێڵەوە.";
+}
+async function enableNotifications(){
+if(!("Notification"in window)){document.getElementById("reminderStatus").textContent="ئەم وێبگەڕە پشتگیری ئاگادارکردنەوە ناکات.";return}
+let p=await Notification.requestPermission();
+document.getElementById("reminderStatus").textContent=p==="granted"?"ئاگادارکردنەوە ڕێگەپێدرا.":"ڕێگە بە ئاگادارکردنەوە نەدرا.";
+}
+function checkReminders(){
+let now=new Date(),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"),day=todayKey();
+for(let type of ["morning","evening"]){
+if(hm===reminders[type]&&lastReminder[type]!==day&&"Notification"in window&&Notification.permission==="granted"){
+new Notification(type==="morning"?"کاتی زیکری بەیانییە 🌅":"کاتی زیکری ئێوارەیە 🌙",{body:"با بە یادی خوا دڵت ئارام بکەیت."});lastReminder[type]=day;
 }
 }
-function setGoal(n){
-entry(current).goal=n;
-save();
-update();
 }
-
-function resetCount(){
-if(confirm("دڵنیایت لە سفرکردنەوەی ئەم زیکرە؟")){
-entry(current).count=0;
-save();
-update();
+function init(){
+applySettings();
+document.getElementById("morningTime").value=reminders.morning;
+document.getElementById("eveningTime").value=reminders.evening;
+showCategory("general",document.querySelector(".tabs button"));
+setInterval(checkReminders,20000);
 }
-}
-
-function goBack(){
-showCategory(category);
-}
-
-showCategory("general");
+init();
 </script>
 </body>
 </html>
