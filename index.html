@@ -211,18 +211,7 @@ goal:Number(found[1].goal)||33
 }
 save();
 
-function showCategory(cat,btn){
 function soraniDigits(num){
-return String(num).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
-}
-
-function showCategory(cat,btn){
-
-function soraniDigits(num){
-return String(num).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
-}
-
-function showCategory(cat,btn){function soraniDigits(num){
 return String(num).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
 }
 
@@ -238,7 +227,6 @@ groups[cat].forEach((name,i)=>{
 let id=cat+"_"+i;
 let d=entry(id);
 html+=`<div class="item">
-
 <div><strong>${name}</strong><br>
 <small>ژمارەی ئەنجامدراو: ${soraniDigits(d.count)}<br>
 دووبارەکردنەوە: ${soraniDigits(d.goal)} جار</small></div>
